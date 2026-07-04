@@ -1,0 +1,33 @@
+# PlatformIO build output
+.pio/
+
+# PlatformIO packages (downloaded separately, too large for git)
+.platformio/
+
+# ESPHome config (not used in Arduino build)
+.esphome/
+.arduino15/
+arduino-cli/
+
+# Old ESPHome/Arduino build dirs
+drone_cam/
+
+# Python virtual env and cache
+__pycache__/
+*.pyc
+
+# Serial read scripts (one-off debug tools)
+read_serial*.py
+check_ports.py
+
+# Compile logs
+compile_output.txt
+compile_v24.txt
+upload_log.txt
+upload_stdout.txt
+upload_stderr.txt
+upload_v24.txt
+
+# OS files
+.DS_Store
+Thumbs.db
