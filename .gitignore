@@ -1,0 +1,39 @@
+# .gitignore for ESP32-CAM Drone project
+
+# PlatformIO
+.platformio/
+.pio/
+.arduino15/
+
+# Build outputs
+build/
+*.bin
+*.elf
+*.map
+
+# Python
+__pycache__/
+*.pyc
+.env/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Android build (keep source, ignore generated)
+DroneCamApp/app/build/
+DroneCamApp/app/.gradle/
+DroneCamApp/build/
+
+# Firmware compiled output (keep source, ignore binaries)
+esp32-cam-firmware/.pio/
+esp32-cam-firmware/build/
+esp32-cam-firmware/compile_output.txt

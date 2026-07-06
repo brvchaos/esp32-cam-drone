@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.DroneCam" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorBackground">#1a1a1a</item>
+        <item name="android:windowBackground">#1a1a1a</item>
+        <item name="android:colorPrimary">#222222</item>
+        <item name="android:textColorPrimary">#ffffff</item>
+    </style>
+</resources>
