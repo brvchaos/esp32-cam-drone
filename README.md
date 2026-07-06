@@ -1,80 +1,65 @@
-# esp32-cam-drone
+# 无人机视觉模块 - ESP32-CAM 固件
 
-ESP32-CAM 无人机视觉识别验证项目
-
-## 项目目标
-
-- 验证 AI-Thinker ESP32-CAM + OV3660 摄像头在无人机场景下的表现
-- 实现视频流、拍照、本地存储功能
-- 为后续接入边缘计算板（如 RPi / Jetson Nano）做 AI 视觉识别做准备
+基于 AI-Thinker ESP32-CAM + OV3660 摄像头的无人机视觉识别验证平台。
 
 ## 硬件
 
-- **主控**：AI-Thinker ESP32-CAM
-- **摄像头**：OV3660（300 万像素）
-- **供电**：独立 5V 供电（USB 口不够，需充电器）
+- **主板**: AI-Thinker ESP32-CAM
+- **摄像头**: OV3660 (3MP, PID=0x3660 或 0x77)
+- **存储**: microSD 卡 (FAT32 格式, 8~32GB)
+- **供电**: 5V 充电器 (电脑 USB 口供电不足)
 
-## 固件功能
+> 硬件注意: GPIO0 BOOT 电容会导致 OV3660 花屏，需焊掉。
 
-- WiFi AP 模式（SSID: `Drone-Cam`，密码: `12345678`）
-- 实时视频流（`/stream`）
-- 拍照（`/capture`）
-- 录屏分段保存（`.avi`，防止断电丢失）
-- 实时流自动抓拍（可配置间隔）
-- SD 卡存储（FAT32，1-bit 模式）
-- Basic Auth 认证（账号: `admin`，密码: `1316511l`）
+## 功能
 
-## 使用方法
+- WiFi AP 热点 (SSID: `Drone-Cam`, 密码: `12345678`, IP: `192.168.4.1`)
+- 中文管理界面 (实时画面 / 拍照 / 录屏)
+- MJPEG 实时视频流
+- 拍照 (JPEG, 带时间戳水印, SD 卡存储)
+- 录屏 (AVI/MJPG, 10fps, SD 卡存储)
+- 时间同步 (前端浏览器自动同步时间到 ESP32)
+- 时间戳文件名 (`20260705_013000.jpg` 格式)
 
-### 1. 烧录固件
+## 版本历史
+
+| 版本 | 说明 |
+|------|------|
+| v2.3 | 中文化 + 拍照卡顿修复 (stream 阻塞问题) |
+| v2.4 | 时间同步 + 时间戳文件名 |
+| v2.5 | SD 卡写入可靠性增强 (flush) |
+| v2.6 | SD 卡写入验证 (已废弃, 会损坏 FAT 表) |
+| v2.7 | SD 初始化简化修复 |
+| v2.8 | 实时视频流修复 + 照片时间戳水印 |
+
+## 编译
 
 ```bash
-# 进入 esp32-cam-firmware 目录
-cd esp32-cam-firmware
+# 必须用项目级 PlatformIO (espressif32 v7.0.1, Arduino 2.x)
+# 不要用 v55.x (Arduino 3.x), SD_MMC 有兼容问题
 
-# 用 esptool.py 烧录（需先进入下载模式：GPIO0 接 GND + 按 RST）
-python -X utf-8 esptool.py --port COM6 write_flash \
-  0x1000 bootloader.bin \
-  0x8000 partitions.bin \
-  0xe000 boot_app0.bin \
-  0x10000 firmware.bin
+# 设置环境变量, 避免触发 100MB+ 包下载
+export PLATFORMIO_CORE_DIR="$(pwd)/.platformio"
+
+# 编译
+pio run
+
+# 烧录 (esptool v5.3.0, 支持 CP210x 自动复位)
+python esptool.py --chip esp32 --port COM6 --baud 115200 \
+  --before default_reset --after hard_reset \
+  write-flash -z --flash-mode dio --flash-size detect \
+  0x1000 .pio/build/ai-thinker-esp32-cam/bootloader.bin \
+  0x8000 .pio/build/ai-thinker-esp32-cam/partitions.bin \
+  0xe000 .platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
+  0x10000 .pio/build/ai-thinker-esp32-cam/firmware.bin
 ```
 
-### 2. 连接 WiFi
+## 关键经验
 
-- 手机/电脑连接热点：`Drone-Cam`
-- 密码：`12345678`
-
-### 3. 访问管理页面
-
-- 浏览器访问：`http://192.168.4.1:9880`
-- 输入账号密码：`admin` / `1316511l`
-
-### 4. Android App（可选）
-
-- 安装 `DroneCamApp/DroneCam.apk`
-- 功能：WebView 封装 + 后台 WiFi 锁保活 + 视频下载到 `Downloads/DroneCam/`
-
-## 目录结构
-
-```
-esp32-cam-drone/
-├── esp32-cam-firmware/   # 固件源码（PlatformIO）
-├── DroneCamApp/          # Android App 源码
-└── README.md              # 本文件
-```
-
-## 注意事项
-
-- **GPIO0 BOOT 电容**：会导致 OV3660 花屏，需焊掉
-- **SD 卡**：FAT32 格式，1-bit 模式（`SD_MMC.begin("/sdcard", true)`）
-- **供电**：ESP32-CAM + OV3660 + SD 写入瞬间电流大，需用充电器独立供电
-
-## 固件版本
-
-- **v2.13**：添加 `last_save` 字段到 `/status` 端点
-- **v2.12**：录屏分段即时保存 + 实时流自动抓拍 + 实时流时间戳 + 分辨率动态切换 + Basic Auth + 端口 9880
-
-## License
-
-MIT
+- **平台版本**: 必须用 espressif32 v7.0.1 (Arduino 2.x), 不要用 v55.x (Arduino 3.x)
+  - Arduino 3.x 的 SD_MMC 需要 `setPins()`, 否则 `begin()` 返回 true 但写入静默失败
+  - 编译时设 `PLATFORMIO_CORE_DIR` 指向项目级 `.platformio` 避免下载 100MB+ 包
+- **烧录**: 用 esptool v5.3.0 直接烧 4 分区, CP210x 支持 DTR/RTS 自动复位
+- **供电**: 电脑 USB 口不够, 需充电器独立 5V 供电
+- **SD 卡**: FAT32 格式, 1-bit 模式 `SD_MMC.begin("/sdcard", true)`
+- **SD 初始化**: 不要加写入测试, 在损坏的卡上会卡死导致看门狗复位

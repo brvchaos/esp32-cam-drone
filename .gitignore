@@ -1,55 +1,33 @@
-# .gitignore for ESP32-CAM Drone project
-
-# PlatformIO
-.platformio/
+# PlatformIO build output
 .pio/
+
+# PlatformIO packages (downloaded separately, too large for git)
+.platformio/
+
+# ESPHome config (not used in Arduino build)
+.esphome/
 .arduino15/
+arduino-cli/
 
-# Build outputs
-build/
-*.bin
-*.elf
-*.map
+# Old ESPHome/Arduino build dirs
+drone_cam/
 
-# Python
+# Python virtual env and cache
 __pycache__/
 *.pyc
-.env/
-.venv/
 
-# OS
+# Serial read scripts (one-off debug tools)
+read_serial*.py
+check_ports.py
+
+# Compile logs
+compile_output.txt
+compile_v24.txt
+upload_log.txt
+upload_stdout.txt
+upload_stderr.txt
+upload_v24.txt
+
+# OS files
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Logs
-*.log
-*.txt
-
-# Android - keep source, ignore generated
-DroneCamApp/.gradle/
-DroneCamApp/app/build/
-DroneCamApp/build/
-DroneCamApp/DroneCam.apk
-DroneCamApp/DroneCam.apk.idsig
-DroneCamApp/DroneCam_backup.apk
-DroneCamApp/debug.keystore
-DroneCamApp/app/debug.keystore
-DroneCamApp/local.properties
-
-# Firmware compiled output
-esp32-cam-firmware/.pio/
-esp32-cam-firmware/build/
-esp32-cam-firmware/compile_output.txt
-
-# Android SDK
-android-sdk/
-android-34.zip
-android-sdk-tools.zip
-build-tools-34.zip
-platform-tools.zip
-jdk21/
-jdk21.zip
