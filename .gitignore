@@ -27,13 +27,29 @@ Thumbs.db
 
 # Logs
 *.log
+*.txt
 
-# Android build (keep source, ignore generated)
+# Android - keep source, ignore generated
+DroneCamApp/.gradle/
 DroneCamApp/app/build/
-DroneCamApp/app/.gradle/
 DroneCamApp/build/
+DroneCamApp/DroneCam.apk
+DroneCamApp/DroneCam.apk.idsig
+DroneCamApp/DroneCam_backup.apk
+DroneCamApp/debug.keystore
+DroneCamApp/app/debug.keystore
+DroneCamApp/local.properties
 
-# Firmware compiled output (keep source, ignore binaries)
+# Firmware compiled output
 esp32-cam-firmware/.pio/
 esp32-cam-firmware/build/
 esp32-cam-firmware/compile_output.txt
+
+# Android SDK
+android-sdk/
+android-34.zip
+android-sdk-tools.zip
+build-tools-34.zip
+platform-tools.zip
+jdk21/
+jdk21.zip
