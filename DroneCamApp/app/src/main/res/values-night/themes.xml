@@ -1,8 +1,16 @@
-<resources>
-    <style name="Theme.DroneCam" parent="android:Theme.Material.NoActionBar">
-        <item name="android:colorBackground">#1a1a1a</item>
-        <item name="android:windowBackground">#1a1a1a</item>
-        <item name="android:colorPrimary">#222222</item>
-        <item name="android:textColorPrimary">#ffffff</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.ESP32Camera" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/darkGray</item>
+        <item name="colorPrimaryVariant">@color/gray</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/darkGray</item>
+        <item name="colorSecondaryVariant">@color/gray</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
     </style>
 </resources>

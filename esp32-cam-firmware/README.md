@@ -1,65 +1,89 @@
-# 无人机视觉模块 - ESP32-CAM 固件
+# ESP32-CAM with motion sensor
 
-基于 AI-Thinker ESP32-CAM + OV3660 摄像头的无人机视觉识别验证平台。
+This code turns the ESP32-CAM into a security system with motion detection:
 
-## 硬件
+The ESP hosts a WebServer that provides the camera stream and a WebSocketServer that is used to communicate commands between the [Android app](https://github.com/brvchaos/esp32-cam-drone) and the Esp. It also sends a notification to the [Android app](https://github.com/brvchaos/esp32-cam-drone) with an image when it detects motion.
 
-- **主板**: AI-Thinker ESP32-CAM
-- **摄像头**: OV3660 (3MP, PID=0x3660 或 0x77)
-- **存储**: microSD 卡 (FAT32 格式, 8~32GB)
-- **供电**: 5V 充电器 (电脑 USB 口供电不足)
+<img src="./images/esp32-cam-with-motion-detector.jpg" width="400" style="background-color: white">
 
-> 硬件注意: GPIO0 BOOT 电容会导致 OV3660 花屏，需焊掉。
+Image source: Self-created
 
-## 功能
 
-- WiFi AP 热点 (SSID: `Drone-Cam`, 密码: `12345678`, IP: `192.168.4.1`)
-- 中文管理界面 (实时画面 / 拍照 / 录屏)
-- MJPEG 实时视频流
-- 拍照 (JPEG, 带时间戳水印, SD 卡存储)
-- 录屏 (AVI/MJPG, 10fps, SD 卡存储)
-- 时间同步 (前端浏览器自动同步时间到 ESP32)
-- 时间戳文件名 (`20260705_013000.jpg` 格式)
+## Usage
+As soon as the ESP has been flashed with the firmware, it sets up its own "ESP camera" wifi network. A wifi-enabled PC must now connect to this network. Once connected, the address http://192.168.4.1/ can be loaded in the browser and the ESP lists all available networks and you can choose one of them to connect to.
+When the ESP is connected, this is visually displayed in the browser and the ESP automatically restarts and connects to the wifi.
+Now the [Android app](https://github.com/brvchaos/esp32-cam-drone) can be installed and started. All further instructions can be found in the app.
 
-## 版本历史
+## Camera Controls
+* Framesize (1600 x 1200, 1280 x 1024, 1024 x 768, 800 x 600, 640 x 480, 352 x 288, 320 x 240, 240 x 176, 160 x 120)
+* Quality (10 to 63)
+* Brightness (-2 to 2)
+* Contrast (-2 to 2)
+* Saturation (-2 to 2)
+* Special Effects (No Effect, Negative, Grayscale, Red Tint, Green Tint, Blue Tint, Sepia)
+* Auto White Balance (On/Off)
+* Auto White Balance Gain (On/Off)
+* White Balance Mode (Auto, Sunny, Cloudy, Office, Home) (only if Auto White Balance Gain is on)
+* Exposure Control (On/Off)
+* Aec value (0 to 1200) (only if Exposure Control is off)
+* Aec2 (On/Off)
+* Ae level (-2 to 2)
+* Agc Control (On/Off)
+* Agc Gain (0 to 30) (only if Agc Control is off)
+* Gain Ceiling (0 to 6) (only if Agc Control is on)
+* Bpc (On/Off)
+* Wpc (On/Off)
+* Raw Gma (On/Off)
+* Lens Correction (On/Off)
+* H-Mirror (On/Off)
+* V-Flip (On/Off)
+* Colorbar (On/Off)
+* Flashlight (On/Off)
 
-| 版本 | 说明 |
-|------|------|
-| v2.3 | 中文化 + 拍照卡顿修复 (stream 阻塞问题) |
-| v2.4 | 时间同步 + 时间戳文件名 |
-| v2.5 | SD 卡写入可靠性增强 (flush) |
-| v2.6 | SD 卡写入验证 (已废弃, 会损坏 FAT 表) |
-| v2.7 | SD 初始化简化修复 |
-| v2.8 | 实时视频流修复 + 照片时间戳水印 |
 
-## 编译
+## Hardware
+### Components used for this project:
 
-```bash
-# 必须用项目级 PlatformIO (espressif32 v7.0.1, Arduino 2.x)
-# 不要用 v55.x (Arduino 3.x), SD_MMC 有兼容问题
+<img src="./images/ESP32-CAM.png" width="150">
 
-# 设置环境变量, 避免触发 100MB+ 包下载
-export PLATFORMIO_CORE_DIR="$(pwd)/.platformio"
+Image source: [Link](https://www.reichelt.de/de/de/entwicklerboards-esp32-kamera-ov2640-debo-cam-esp32-p266036.html?r=1)
 
-# 编译
-pio run
+* ESP32-CAM - https://www.banggood.com/de/ESP32-CAM-MB-WiFi-MICRO-USB-ESP32-Serial-to-WiFi-ESP32-CAM-Development-Board-CH340G-5V-Bluetooth+OV2640-Camera+2_4G-Antenna-IPX-p-1847153.html?rmmds=myorder&cur_warehouse=CZ&ID=566571
 
-# 烧录 (esptool v5.3.0, 支持 CP210x 自动复位)
-python esptool.py --chip esp32 --port COM6 --baud 115200 \
-  --before default_reset --after hard_reset \
-  write-flash -z --flash-mode dio --flash-size detect \
-  0x1000 .pio/build/ai-thinker-esp32-cam/bootloader.bin \
-  0x8000 .pio/build/ai-thinker-esp32-cam/partitions.bin \
-  0xe000 .platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
-  0x10000 .pio/build/ai-thinker-esp32-cam/firmware.bin
-```
+<img src="./images/HC-SR501.png" width="150">
 
-## 关键经验
+Image source: [Link](https://joy-it.net/de/products/SEN-HC-SR501)
 
-- **平台版本**: 必须用 espressif32 v7.0.1 (Arduino 2.x), 不要用 v55.x (Arduino 3.x)
-  - Arduino 3.x 的 SD_MMC 需要 `setPins()`, 否则 `begin()` 返回 true 但写入静默失败
-  - 编译时设 `PLATFORMIO_CORE_DIR` 指向项目级 `.platformio` 避免下载 100MB+ 包
-- **烧录**: 用 esptool v5.3.0 直接烧 4 分区, CP210x 支持 DTR/RTS 自动复位
-- **供电**: 电脑 USB 口不够, 需充电器独立 5V 供电
-- **SD 卡**: FAT32 格式, 1-bit 模式 `SD_MMC.begin("/sdcard", true)`
-- **SD 初始化**: 不要加写入测试, 在损坏的卡上会卡死导致看门狗复位
+
+* HC-SR501 - https://www.amazon.de/gp/product/B07CNBYRQ7/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&th=1
+
+
+### Motion sensor connection (Motion sensor -> ESP32-CAM):
+* +Power -> 5V
+* GND -> GND
+* High / Low Output -> GPIO2 (you can define your own pin in constants.h if you want)
+
+<img src="./images/esp-sensor-schema.png" width="400">
+
+Image source: Self-created
+
+# Compiling and uploading
+
+This project is set up for [PlatformIO](https://platformio.org).<br/>
+E.g.: you can use [Visual Studio Code](https://code.visualstudio.com/) with [PlatformIO Extentsion](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
+* open this project in your IDE
+* download/import the extension in PlatformIO [WebSocket from Github](https://github.com/Links2004/arduinoWebSockets)
+* adjust `platformio.ini` as needed, e.g.:
+    ```
+    platform = espressif32
+    board = esp32cam
+    framework = arduino
+    monitor_speed = 115200
+    monitor_rts = 0
+    monitor_dtr = 0
+    lib_deps = links2004/WebSockets@^2.3.6
+    ```
+* build and upload
+
+# Bug report
+Found a bug? Please post on [GitHub](https://github.com/brvchaos/esp32-cam-drone/issues).

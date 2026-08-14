@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 相册与 SD 卡下载/预览文件所在目录 -->
+    <external-path name="dcim" path="DCIM" />
+    <external-path name="documents" path="Documents" />
+</paths>

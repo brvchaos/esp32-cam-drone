@@ -1,0 +1,153 @@
+<!-- basic WebSite - https://medium.com/@xavierprasetyo89/input-data-from-an-html-form-to-esp32-bb6cbf8f239d -->
+<!-- connect popup - https://www.sitepoint.com/community/t/popup-background/289972 -->
+<!-- communication with XMLHttpRequest - https://stackoverflow.com/questions/9713058/send-post-data-using-xmlhttprequest -->
+<!-- replace the entire html with XMLHttpRequest response -> success screen - https://stackoverflow.com/questions/33914245/how-to-replace-the-entire-html-webpage-with-ajax-response -->
+<!-- XMLHttpRequest timeout for sending wifi credentials -https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/timeout -->
+<!-- jQuery Core download for javascript - https://code.jquery.com/ -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>ESP32-Cam WiFiSetup</title>
+  <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>ESP32 Camera</h1>
+  </header>
+  <div class="box">
+    <h1>WiFi-Setup</h1>
+
+    <table class="wifiListTable">
+      <tbody>
+
+        <tr>
+          <td style="border: 0" class="tdName">
+            <h3 id="wifiId1">WiFi-Name1</h3>
+          </td>
+          <td style="border: 0" class="tdButton"> <button id="button" type="button" onclick="showPopup(wifiId1.textContent)" class="selectWifiButton">Connect to it!</button> </td>
+        </tr>
+
+        <tr>
+          <td colspan="2">
+            <hr>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="border: 0" class="tdName">
+            <h3 id="wifiId2">WiFi-Name2</h3>
+          </td>
+          <td style="border: 0" class="tdButton"> <button id="button" type="button" onclick="showPopup(wifiId2.textContent)" class="selectWifiButton">Connect to it!</button> </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+
+
+
+
+  <div class="popup_overlay" style="width: 100%; height: 100%;">
+    <div class="popup-content">
+      <h1 id="popupWifiName" style="color: white;">namePlaceHolder</h1>
+      <input id="wifiName" type="hidden" name="networkName" value="" />
+      <h5 style="color: white;">Please put in below the password of the network to connect.</h5>
+      <div class="part">
+        <input id="inputPassword" class="inputPassword" required="required" placeholder="Password"
+          name="networkPassword" value="" type="password">
+        <label id="errorLabel" class="errorLabel">Incorrect WiFi password.</label>
+      </div>
+
+      <button type="button" class="connectToWifiButton" onClick="connectToWiFi()">Connect!</button>
+
+      <div style="width: 100%; height: 100%; display: flex; justify-content: end;">
+        <button type="button" class="closePopupButton" onclick="closePopup()">X</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="loader_overlay" style="width: 100%; height: 100%;">
+    <div class="loader-content">
+    </div>
+  </div>
+
+
+
+
+
+  <script src="/jquery.js"></script>
+
+  <script type="text/javascript">
+    function showPopup(stringwifi) {
+      $(".popup_overlay").hide().fadeIn(300);
+      document.getElementById("popupWifiName").textContent = stringwifi;
+      document.getElementById("wifiName").value = stringwifi;
+      document.getElementById("inputPassword").value = "";
+      $(".errorLabel").hide(0);
+    }
+    function closePopup() {
+      $(".popup_overlay").fadeOut(300);
+    }
+
+    function showLoading() {
+      if (document.getElementById("inputPassword").value !== "") {
+        $(".loader_overlay").fadeIn(100);
+      }
+    }
+    function hideLoading() {
+      $(".loader_overlay").fadeOut(300);
+    }
+
+    function showPasswordError() {
+      console.log("SHOW PASSWORD ERROR LABEL");
+      $(".errorLabel").show().delay(10000).fadeOut();
+    }
+
+    function connectToWiFi() {
+      showLoading();
+      sendWiFiCredentials();
+    }
+
+    function sendWiFiCredentials() {
+      if (document.getElementById("inputPassword").value !== "") {
+        var xhttp = new XMLHttpRequest();
+
+        xhttp.open("POST", "connectWiFi", true);
+        xhttp.timeout = 30000;
+        
+        xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+
+
+        xhttp.onreadystatechange = function () {
+          if (xhttp.readyState === 4 && xhttp.status === 200) {
+            $("body").html(xhttp.responseText);
+
+            xhttp.open("POST", "connectWiFi", true);
+            xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+            const stateSuccess = "showedSuccess=" + 1;
+            xhttp.send(stateSuccess);
+          }
+          else if (xhttp.readyState === 4 && xhttp.status === 401) {
+            console.log(xhttp.responseText);
+            hideLoading();
+            showPasswordError();
+          }
+        };
+
+        const nameAndPassword = "networkName=" + document.getElementById("wifiName").value + "&networkPassword=" + document.getElementById("inputPassword").value;
+        xhttp.send(nameAndPassword);
+      }
+    }
+
+  </script>
+</body>
+
+</html>

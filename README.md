@@ -1,65 +1,39 @@
-# 无人机视觉模块 - ESP32-CAM 固件
+# 无人机视觉模块 - ESP32-CAM 固件 + Android App
 
-基于 AI-Thinker ESP32-CAM + OV3660 摄像头的无人机视觉识别验证平台。
+基于 AI-Thinker ESP32-CAM 的无人机视觉识别验证平台，包含固件与配套 Android App 两部分。
 
-## 硬件
+## 仓库结构
 
-- **主板**: AI-Thinker ESP32-CAM
-- **摄像头**: OV3660 (3MP, PID=0x3660 或 0x77)
-- **存储**: microSD 卡 (FAT32 格式, 8~32GB)
-- **供电**: 5V 充电器 (电脑 USB 口供电不足)
-
-> 硬件注意: GPIO0 BOOT 电容会导致 OV3660 花屏，需焊掉。
-
-## 功能
-
-- WiFi AP 热点 (SSID: `Drone-Cam`, 密码: `12345678`, IP: `192.168.4.1`)
-- 中文管理界面 (实时画面 / 拍照 / 录屏)
-- MJPEG 实时视频流
-- 拍照 (JPEG, 带时间戳水印, SD 卡存储)
-- 录屏 (AVI/MJPG, 10fps, SD 卡存储)
-- 时间同步 (前端浏览器自动同步时间到 ESP32)
-- 时间戳文件名 (`20260705_013000.jpg` 格式)
-
-## 版本历史
-
-| 版本 | 说明 |
+| 目录 | 说明 |
 |------|------|
-| v2.3 | 中文化 + 拍照卡顿修复 (stream 阻塞问题) |
-| v2.4 | 时间同步 + 时间戳文件名 |
-| v2.5 | SD 卡写入可靠性增强 (flush) |
-| v2.6 | SD 卡写入验证 (已废弃, 会损坏 FAT 表) |
-| v2.7 | SD 初始化简化修复 |
-| v2.8 | 实时视频流修复 + 照片时间戳水印 |
+| `esp32-cam-firmware/` | ESP32-CAM 固件源码（build12，支持 SD 卡录制） |
+| `DroneCamApp/` | Android 配套 App（中文界面，支持预览 / 录制 / 相册 / 通知） |
 
-## 编译
+## 固件功能（esp32-cam-firmware）
 
-```bash
-# 必须用项目级 PlatformIO (espressif32 v7.0.1, Arduino 2.x)
-# 不要用 v55.x (Arduino 3.x), SD_MMC 有兼容问题
+- WiFi AP 热点模式 + 摄像头配置
+- MJPEG 实时视频流（WebServer）
+- WebSocket 双向命令通道
+- SD 卡录制（build12 新增，`USE_SD_CARD` 编译标志）
+- 运动检测通知
 
-# 设置环境变量, 避免触发 100MB+ 包下载
-export PLATFORMIO_CORE_DIR="$(pwd)/.platformio"
+构建环境：PlatformIO + Arduino-ESP32，配置见 `esp32-cam-firmware/platformio.ini`。
 
-# 编译
-pio run
+## Android App 功能（DroneCamApp）
 
-# 烧录 (esptool v5.3.0, 支持 CP210x 自动复位)
-python esptool.py --chip esp32 --port COM6 --baud 115200 \
-  --before default_reset --after hard_reset \
-  write-flash -z --flash-mode dio --flash-size detect \
-  0x1000 .pio/build/ai-thinker-esp32-cam/bootloader.bin \
-  0x8000 .pio/build/ai-thinker-esp32-cam/partitions.bin \
-  0xe000 .platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
-  0x10000 .pio/build/ai-thinker-esp32-cam/firmware.bin
-```
+- 网络扫描发现 ESP32-CAM 并添加
+- 实时画面预览（WebView + WebSocket 控制）
+- 拍照 / 录像（保存至手机 DCIM/EspCamera）
+- 相册页浏览与管理
+- 运动检测通知（图片存至 Documents/EspCamera）
+- 摄像头参数设置（分辨率、画质、白平衡、特效等）
 
-## 关键经验
+## 快速开始
 
-- **平台版本**: 必须用 espressif32 v7.0.1 (Arduino 2.x), 不要用 v55.x (Arduino 3.x)
-  - Arduino 3.x 的 SD_MMC 需要 `setPins()`, 否则 `begin()` 返回 true 但写入静默失败
-  - 编译时设 `PLATFORMIO_CORE_DIR` 指向项目级 `.platformio` 避免下载 100MB+ 包
-- **烧录**: 用 esptool v5.3.0 直接烧 4 分区, CP210x 支持 DTR/RTS 自动复位
-- **供电**: 电脑 USB 口不够, 需充电器独立 5V 供电
-- **SD 卡**: FAT32 格式, 1-bit 模式 `SD_MMC.begin("/sdcard", true)`
-- **SD 初始化**: 不要加写入测试, 在损坏的卡上会卡死导致看门狗复位
+1. 用 PlatformIO 编译并烧录 `esp32-cam-firmware/` 固件
+2. 手机连接 ESP32-CAM 热点，浏览器打开 `http://192.168.4.1/` 配置 WiFi
+3. 安装 `DroneCamApp` APK，App 会自动发现同网段的摄像头
+
+## 致谢
+
+本项目在原作者 [jensbeh/esp32-cam](https://github.com/jensbeh/esp32-cam) 基础上二改完成，感谢原作者的优秀工作。

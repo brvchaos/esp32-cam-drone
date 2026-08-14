@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">ESP32-CAM 控制器</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_gallery">相册</string>
+    <string name="nav_notifications">通知</string>
+    <string name="nav_add_camera">添加摄像头</string>
+    <string name="espCameraIp">摄像头 IP</string>
+    <string name="more_options">更多选项</string>
+    <string name="framesize_UXGA">1600 x 1200 (UXGA)</string>
+    <string name="framesize_SXGA">1280 x 1024 (SXGA)</string>
+    <string name="framesize_XGA">1024 x 768 (XGA)</string>
+    <string name="framesize_SVGA">800 x 600 (SVGA)</string>
+    <string name="framesize_VGA">640 x 480 (VGA)</string>
+    <string name="framesize_CIF">352 x 288 (CIF)</string>
+    <string name="framesize_QVGA">320 x 240 (QVGA)</string>
+    <string name="framesize_HQVGA">240 x 176 (HQVGA)</string>
+    <string name="framesize_QQVGA">160 x 120 (QQVGA)</string>
+    <string name="effect_no_effect">无特效</string>
+    <string name="effect_negative">反色</string>
+    <string name="effect_grayscale">灰度</string>
+    <string name="effect_red_tint">红色调</string>
+    <string name="effect_green_tint">绿色调</string>
+    <string name="effect_blue_tint">蓝色调</string>
+    <string name="effect_sepia">褐色</string>
+    <string name="wbMode_auto">自动</string>
+    <string name="wbMode_sunny">晴天</string>
+    <string name="wbMode_cloudy">阴天</string>
+    <string name="wbMode_office">办公室</string>
+    <string name="wbMode_home">室内</string>
+    <string name="onBoarding_welcome_to_the_app">欢迎使用\nESP32-CAM 控制器！</string>
+    <string name="next">下一步</string>
+    <string name="by_author">作者：brvchaos</string>
+    <string name="esp_camera_name">摄像头名称</string>
+    <string name="change_camera_name">修改摄像头名称</string>
+    <string name="change">修改</string>
+    <string name="framesize">分辨率</string>
+    <string name="quality">画质</string>
+    <string name="best">最佳</string>
+    <string name="s_"></string>
+    <string name="worst">最差</string>
+    <string name="brightness">亮度</string>
+    <string name="min">最小</string>
+    <string name="max">最大</string>
+    <string name="contrast">对比度</string>
+    <string name="saturation">饱和度</string>
+    <string name="special_effect">特效</string>
+    <string name="autowhitebalancestate">自动白平衡</string>
+    <string name="autowbgain">自动白平衡增益</string>
+    <string name="wbmode">白平衡模式</string>
+    <string name="exposurectrlstate">曝光控制</string>
+    <string name="aecvalue">曝光值(AEC)</string>
+    <string name="s_600">600</string>
+    <string name="aec2">AEC2</string>
+    <string name="aelevel">曝光等级</string>
+    <string name="agcctrlstate">自动增益控制</string>
+    <string name="agcgain">增益</string>
+    <string name="s_1x">1倍</string>
+    <string name="s_31x">31倍</string>
+    <string name="gainceiling">增益上限</string>
+    <string name="s_2x">2倍</string>
+    <string name="s_128x">128倍</string>
+    <string name="bpc">坏点消除(BPC)</string>
+    <string name="wpc">白点修正(WPC)</string>
+    <string name="rawgma">RAW 伽马</string>
+    <string name="lens_correction">镜头校正</string>
+    <string name="h_mirror">水平镜像</string>
+    <string name="v_flip">垂直翻转</string>
+    <string name="colorbar">彩条测试</string>
+    <string name="in_this_app_you_can_easily_connect_and_c">本应用可轻松连接并控制你的 ESP32 摄像头</string>
+    <string name="esp32_setup">ESP32 配置</string>
+    <string name="if_your_esp_is_not_yet_flashed_with_the_">若你的 ESP32 尚未烧录固件，请查看我的 GitHub 仓库：</string>
+    <string name="have_fun">开始使用吧！</string>
+    <string name="now_you_are_ready_to_go_nif_you_find_any">一切准备就绪！\n若发现问题，请在此反馈：</string>
+    <string name="esp32_cam_controller_app">ESP32-CAM 控制端</string>
+    <string name="select">选择</string>
+    <string name="connect">连接</string>
+    <string name="esp32_camera_name">ESP32 Camera Name</string>
+    <string name="can_t_connect_to_camera_please_try_again">无法连接摄像头，请重试！</string>
+    <string name="reload">重新加载</string>
+    <string name="esp32_camera">摄像头</string>
+    <string name="add_new_esp_camera">新增 ESP32 摄像头</string>
+    <string name="searching">搜索中</string>
+    <string name="not_found_type_in_ip_address_and_custom_">没找到？手动输入 IP 地址和自定义名称！</string>
+    <string name="can_t_connect_error_in_ip_address">连接失败！IP 地址错误！</string>
+    <string-array name="framesize_array">
+        <item>@string/framesize_UXGA</item>
+        <item>@string/framesize_SXGA</item>
+        <item>@string/framesize_XGA</item>
+        <item>@string/framesize_SVGA</item>
+        <item>@string/framesize_VGA</item>
+        <item>@string/framesize_CIF</item>
+        <item>@string/framesize_QVGA</item>
+        <item>@string/framesize_HQVGA</item>
+        <item>@string/framesize_QQVGA</item>
+    </string-array>
+    <string-array name="specialEffect_array">
+        <item>@string/effect_no_effect</item>
+        <item>@string/effect_negative</item>
+        <item>@string/effect_grayscale</item>
+        <item>@string/effect_red_tint</item>
+        <item>@string/effect_green_tint</item>
+        <item>@string/effect_blue_tint</item>
+        <item>@string/effect_sepia</item>
+    </string-array>
+    <string-array name="wbMode_array">
+        <item>@string/wbMode_auto</item>
+        <item>@string/wbMode_sunny</item>
+        <item>@string/wbMode_cloudy</item>
+        <item>@string/wbMode_office</item>
+        <item>@string/wbMode_home</item>
+    </string-array>
+
+    <!-- SD 卡 -->
+    <string name="nav_sd">SD 卡</string>
+    <string name="sd_title">SD 卡文件</string>
+    <string name="sd_select_camera">选择摄像头</string>
+    <string name="sd_refresh">刷新列表</string>
+    <string name="sd_capture">拍照存卡</string>
+    <string name="sd_loading">加载中…</string>
+    <string name="sd_no_camera">未连接任何摄像头</string>
+    <string name="sd_empty">SD 卡为空</string>
+    <string name="sd_file_count">%1$d 个文件</string>
+    <string name="sd_downloading">下载中：%1$s</string>
+    <string name="sd_download_done">已保存：%1$s</string>
+    <string name="sd_download_fail">下载失败</string>
+    <string name="sd_capture_sent">已发送拍照存卡指令</string>
+    <string name="sd_capture_fail">拍照存卡失败（固件可能未支持）</string>
+    <string name="sd_list_fail">获取文件列表失败</string>
+    <string name="sd_size_format">%1$s KB</string>
+</resources>
